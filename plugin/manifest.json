@@ -1,0 +1,40 @@
+{
+  "UUID": "com.local.nvidiaapp",
+  "Name": "NVIDIA App 控制",
+  "Author": "Local Deck Tools",
+  "Description": "使用 OpenDeck 按键打开 NVIDIA 浮窗、截取画面和控制录像。",
+  "Version": "1.0.0",
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "5.0" },
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
+  "Icon": "icons/plugin",
+  "Category": "NVIDIA App",
+  "CategoryIcon": "icons/category",
+  "CodePath": "NvidiaDeck.exe",
+  "CodePathWin": "NvidiaDeck.exe",
+  "CodePaths": { "x86_64-pc-windows-msvc": "NvidiaDeck.exe" },
+  "Actions": [
+    {
+      "UUID": "com.local.nvidiaapp.overlay", "Name": "切换 NVIDIA 浮窗", "Icon": "icons/overlay-list",
+      "Tooltip": "打开或关闭 NVIDIA App 的游戏内浮窗。",
+      "Controllers": ["Keypad"], "SupportedInMultiActions": false,
+      "States": [{ "Image": "icons/overlay", "TitleAlignment": "bottom", "FontSize": "10" }]
+    },
+    {
+      "UUID": "com.local.nvidiaapp.screenshot", "Name": "截图", "Icon": "icons/screenshot-list",
+      "Tooltip": "使用 NVIDIA App 截取当前画面。",
+      "Controllers": ["Keypad"], "SupportedInMultiActions": false,
+      "States": [{ "Image": "icons/screenshot", "TitleAlignment": "bottom", "FontSize": "10" }]
+    },
+    {
+      "UUID": "com.local.nvidiaapp.record", "Name": "开始或停止录像", "Icon": "icons/record-list",
+      "Tooltip": "绿圆表示待机，红方块表示正在录像，黄沙漏表示等待或状态未知。",
+      "Controllers": ["Keypad"], "SupportedInMultiActions": false, "DisableAutomaticStates": true,
+      "States": [
+        { "Image": "icons/record-ready", "TitleAlignment": "bottom", "FontSize": "10" },
+        { "Image": "icons/record-active", "TitleAlignment": "bottom", "FontSize": "10" },
+        { "Image": "icons/record-unknown", "TitleAlignment": "bottom", "FontSize": "10" }
+      ]
+    }
+  ]
+}
